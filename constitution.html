@@ -243,6 +243,91 @@ button:focus-visible,
 
 const flashcards = [
 
+    // NEW QUESTIONS (1-16)
+
+    {
+        question: "Which country was the first to introduce a Preamble in its Constitution?",
+        answer: "The United States of America."
+    },
+
+    {
+        question: "What is meant by the term 'Preamble'?",
+        answer: "The Preamble is the introduction or preface to the Constitution."
+    },
+
+    {
+        question: "What does the Preamble contain?",
+        answer: "It contains the summary or essence of the Constitution."
+    },
+
+    {
+        question: "Who called the Preamble the 'Identity Card of the Constitution'?",
+        answer: "N.A. Palkhivala."
+    },
+
+    {
+        question: "Who was N.A. Palkhivala?",
+        answer: "He was an eminent jurist and constitutional expert."
+    },
+
+    {
+        question: "On what is the Preamble of the Indian Constitution based?",
+        answer: "The Objectives Resolution."
+    },
+
+    {
+        question: "Who drafted and moved the Objectives Resolution?",
+        answer: "Pandit Jawaharlal Nehru."
+    },
+
+    {
+        question: "When was the Objectives Resolution moved?",
+        answer: "13 December 1946."
+    },
+
+    {
+        question: "When was the Objectives Resolution adopted?",
+        answer: "22 January 1947."
+    },
+
+    {
+        question: "Who adopted the Objectives Resolution?",
+        answer: "The Constituent Assembly."
+    },
+
+    {
+        question: "Which Constitutional Amendment amended the Preamble?",
+        answer: "The 42nd Constitutional Amendment Act, 1976."
+    },
+
+    {
+        question: "In which year was the Preamble amended?",
+        answer: "1976."
+    },
+
+    {
+        question: "How many words were added to the Preamble by the 42nd Constitutional Amendment?",
+        answer: "Three words."
+    },
+
+    {
+        question: "What were the three words added to the Preamble by the 42nd Constitutional Amendment?",
+        answer: "Socialist, Secular and Integrity."
+    },
+
+    {
+        question: "Which amendment is the only amendment made to the Preamble so far?",
+        answer: "The 42nd Constitutional Amendment Act, 1976."
+    },
+
+    {
+        question: "Which document laid the foundation for the Preamble of the Indian Constitution?",
+        answer: "The Objectives Resolution of 1946."
+    },
+
+
+    // PREVIOUS QUESTIONS (17-24)
+
     {
         question: "How many components are revealed in the Preamble of the Indian Constitution?",
         answer: "Four components."
@@ -297,9 +382,11 @@ function displayCard() {
     cardElement.classList.remove("flipped");
     cardElement.setAttribute("aria-pressed", "false");
 
-    questionElement.textContent = flashcards[currentCard].question;
+    questionElement.textContent =
+        flashcards[currentCard].question;
 
-    answerElement.textContent = flashcards[currentCard].answer;
+    answerElement.textContent =
+        flashcards[currentCard].answer;
 
     progressElement.textContent =
         "Card " + (currentCard + 1) +
@@ -320,7 +407,8 @@ function flipCard() {
 
 function nextCard() {
 
-    currentCard = (currentCard + 1) % flashcards.length;
+    currentCard =
+        (currentCard + 1) % flashcards.length;
 
     displayCard();
 
@@ -384,6 +472,8 @@ document.addEventListener("keydown", function(event) {
 displayCard();
 
 </script>
+
+
 
 </body>
 </html>
