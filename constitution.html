@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Indian Constitution - Preamble Flashcards</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+    color: #263238;
+}
+
+.container {
+    max-width: 650px;
+    margin: 30px auto;
+}
+
+h1 {
+    color: #17365d;
+    font-size: 26px;
+}
+
+.subtitle {
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.progress {
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #34495e;
+}
+
+.flashcard {
+    width: 100%;
+    min-height: 280px;
+    perspective: 1000px;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+.flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.flashcard.flipped .flashcard-inner {
+    transform: rotateY(180deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    overflow-y: auto;
+}
+
+.flashcard-front {
+    background: linear-gradient(135deg, #1565c0, #42a5f5);
+    color: white;
+}
+
+.flashcard-back {
+    background: linear-gradient(135deg, #2e7d32, #66bb6a);
+    color: white;
+    transform: rotateY(180deg);
+}
+
+.card-label {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    opacity: 0.85;
+}
+
+.card-text {
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.hint {
+    font-size: 13px;
+    margin-top: 25px;
+    opacity: 0.85;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #17365d;
+    color: white;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+}
+
+button:focus-visible,
+.flashcard:focus-visible {
+    outline: 3px solid #ff9800;
+    outline-offset: 4px;
+}
+
+.shuffle {
+    background: #8e24aa;
+}
+
+.shuffle:hover {
+    background: #6a1b9a;
+}
+
+.footer {
+    margin-top: 30px;
+    color: #666;
+    font-size: 13px;
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 22px;
+    }
+
+    .card-text {
+        font-size: 19px;
+    }
+
+    .flashcard-inner {
+        height: 310px;
+    }
+
+    button {
+        padding: 11px 14px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📘 Indian Constitution</h1>
+
+    <p class="subtitle">
+        Preamble - Interactive Study Flashcards
+    </p>
+
+    <div class="progress" id="progress" aria-live="polite">
+        Card 1 of 8
+    </div>
+
+    <div class="flashcard"
+         id="flashcard"
+         role="button"
+         tabindex="0"
+         aria-label="Flip flashcard"
+         aria-pressed="false">
+
+        <div class="flashcard-inner">
+
+            <div class="flashcard-front">
+                <div class="card-label">QUESTION</div>
+                <div class="card-text" id="question"></div>
+                <div class="hint">Tap to reveal answer</div>
+            </div>
+
+            <div class="flashcard-back">
+                <div class="card-label">ANSWER</div>
+                <div class="card-text" id="answer"></div>
+                <div class="hint">Tap to see question</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="buttons">
+
+        <button type="button" onclick="previousCard()">
+            &#8592; Previous
+        </button>
+
+        <button type="button" onclick="flipCard()">
+            Flip Card
+        </button>
+
+        <button type="button" onclick="nextCard()">
+            Next &#8594;
+        </button>
+
+        <button type="button" class="shuffle" onclick="shuffleCards()">
+            &#128256; Shuffle
+        </button>
+
+    </div>
+
+    <p class="footer">
+        Learn • Revise • Remember
+    </p>
+
+</div>
+
+<script>
+
+const flashcards = [
+
+    {
+        question: "How many components are revealed in the Preamble of the Indian Constitution?",
+        answer: "Four components."
+    },
+
+    {
+        question: "What are the four components of the Preamble?",
+        answer: "Source of authority, nature of the Indian State, objectives of the Constitution and date of adoption."
+    },
+
+    {
+        question: "What is the source of authority of the Indian Constitution?",
+        answer: "The people of India."
+    },
+
+    {
+        question: "What is the nature of the Indian State according to the Preamble?",
+        answer: "Sovereign, Socialist, Secular, Democratic and Republic."
+    },
+
+    {
+        question: "What are the objectives of the Indian Constitution?",
+        answer: "Justice, Liberty, Equality and Fraternity."
+    },
+
+    {
+        question: "When was the Indian Constitution adopted?",
+        answer: "26 November 1949."
+    },
+
+    {
+        question: "Which part of the Constitution declares the nature of the Indian State?",
+        answer: "The Preamble."
+    },
+
+    {
+        question: "Which part of the Constitution specifies its objectives?",
+        answer: "The Preamble."
+    }
+
+];
+
+let currentCard = 0;
+
+const cardElement = document.getElementById("flashcard");
+const questionElement = document.getElementById("question");
+const answerElement = document.getElementById("answer");
+const progressElement = document.getElementById("progress");
+
+function displayCard() {
+
+    cardElement.classList.remove("flipped");
+    cardElement.setAttribute("aria-pressed", "false");
+
+    questionElement.textContent = flashcards[currentCard].question;
+
+    answerElement.textContent = flashcards[currentCard].answer;
+
+    progressElement.textContent =
+        "Card " + (currentCard + 1) +
+        " of " + flashcards.length;
+
+}
+
+function flipCard() {
+
+    cardElement.classList.toggle("flipped");
+
+    cardElement.setAttribute(
+        "aria-pressed",
+        String(cardElement.classList.contains("flipped"))
+    );
+
+}
+
+function nextCard() {
+
+    currentCard = (currentCard + 1) % flashcards.length;
+
+    displayCard();
+
+}
+
+function previousCard() {
+
+    currentCard =
+        (currentCard - 1 + flashcards.length)
+        % flashcards.length;
+
+    displayCard();
+
+}
+
+function shuffleCards() {
+
+    for (let i = flashcards.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [flashcards[i], flashcards[j]] =
+        [flashcards[j], flashcards[i]];
+
+    }
+
+    currentCard = 0;
+
+    displayCard();
+
+}
+
+cardElement.addEventListener("click", flipCard);
+
+cardElement.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter" || event.key === " ") {
+
+        event.preventDefault();
+
+        flipCard();
+
+    }
+
+});
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.target === cardElement) return;
+
+    if (event.key === "ArrowRight") {
+        nextCard();
+    }
+
+    if (event.key === "ArrowLeft") {
+        previousCard();
+    }
+
+});
+
+displayCard();
+
+</script>
+
+</body>
+</html>
